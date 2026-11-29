@@ -2,10 +2,11 @@ import "dotenv/config";
 import express, { Response } from "express";
 import { Request } from "express";
 import { connectDB } from "../utils/db";
+import app from "./app";
 
-const app = express();
+
 app.use(express.json());
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT;
 
 app.use("/api/health", (req: Request, res: Response) => {
   return res.json({
@@ -13,7 +14,7 @@ app.use("/api/health", (req: Request, res: Response) => {
     message: "Server is running",
   });
 });
-app.listen(4000, () => {
-  console.log(`Server is running on port ${PORT}`);
+app.listen(PORT, () => {
   connectDB();
+  console.log(`Server is running on port ${PORT}`);
 });
