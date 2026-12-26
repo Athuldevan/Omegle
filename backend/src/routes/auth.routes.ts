@@ -1,9 +1,8 @@
 import express from "express";
-import type { Request,Response } from "express";
-
+import { createAnonymousSession } from "../controller/auth.controller";
 
 const router = express.Router();
 
-router.post("/anonymous")
+router.post("/anonymous", createAnonymousSession);
 
 export default router;

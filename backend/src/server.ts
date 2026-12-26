@@ -4,9 +4,12 @@ import { Request } from "express";
 import { connectDB } from "../utils/db";
 import app from "./app";
 import redis from "./config/redis";
+import cookieParser from "cookie-parser"
 
 
 app.use(express.json());
+app.use(cookieParser());
+
 const PORT = process.env.PORT;
 
 app.use("/api/health", (req: Request, res: Response) => {
